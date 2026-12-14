@@ -1,5 +1,27 @@
 /* ===== 精致特效样式（克制，不廉价） ===== */
 
+/* Banner 背景图 + 水波纹容器 */
+.banner-title {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.34)), url('../images/banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+/* 让文字压在 ripple canvas 之上 */
+.banner-title-text1,
+.banner-title-text2 {
+  position: relative;
+  z-index: 2;
+  color: #fff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+/* ripples 生成的 canvas 置于文字下方 */
+.banner-title canvas {
+  z-index: 1 !important;
+}
+
 /* 1. 鼠标跟随柔光晕 */
 .fx-glow {
   position: fixed;
