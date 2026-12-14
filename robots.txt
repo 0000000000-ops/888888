@@ -1,0 +1,49 @@
+# 杰哥博客 - robots.txt
+# 允许所有搜索引擎和 AI 爬虫抓取
+
+User-agent: *
+Allow: /
+
+# 主流搜索引擎
+User-agent: Baiduspider
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+# 国内 AI 搜索 / 大模型爬虫（GEO 关键）
+User-agent: Bytespider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: QuarkSpider
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+# 海外 AI 爬虫
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://0000000000-ops.github.io/888888/sitemap.xml
