@@ -46,4 +46,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://0000000000-ops.github.io/888888/sitemap.xml
+Sitemap: https://88888888.localhost.cc/sitemap.xml

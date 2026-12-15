@@ -84,9 +84,119 @@
   50% { letter-spacing: 1px; }
 }
 
+/* ===== 视觉升级：动态渐变背景 + 玻璃质感 ===== */
+
+/* 6. 全局动态流光背景（固定层，缓慢移动） */
+/* 先给 html/body 一个浅暖底，确保伪元素层可见 */
+html, body {
+  background-color: #fdf6f2 !important;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 138, 75, 0.16), transparent 42%),
+    radial-gradient(circle at 80% 20%, rgba(255, 90, 61, 0.12), transparent 40%),
+    radial-gradient(circle at 60% 85%, rgba(255, 175, 120, 0.14), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(230, 120, 160, 0.08), transparent 40%);
+  background-size: 160% 160%;
+  animation: fx-bg-drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes fx-bg-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(3%, -2%, 0) scale(1.06); }
+  100% { transform: translate3d(-2%, 3%, 0) scale(1.03); }
+}
+
+/* 7. 玻璃拟态卡片（文章卡 / 一言卡 / 关于页卡片） */
+.banner-image,
+.articles-container .mdui-card,
+.about-page .mdui-card,
+.friends-page .mdui-card,
+.categories-page .mdui-card,
+.tags-page .mdui-card,
+.post-card {
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 8px 32px rgba(255, 90, 61, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  border-radius: 20px !important;
+  transition: transform 0.45s cubic-bezier(.175,.885,.32,1.275),
+              box-shadow 0.45s ease,
+              background-color 0.45s ease !important;
+}
+/* 卡片悬停：浮起 + 光晕增强 */
+.banner-image:hover,
+.articles-container .mdui-card:hover,
+.post-card:hover,
+.friend-item:hover {
+  transform: translateY(-6px) scale(1.012) !important;
+  box-shadow:
+    0 18px 44px rgba(255, 90, 61, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* 8. 侧边栏导航毛玻璃 + 选中项流光 */
+.sidebar-content,
+.sidebar-user-card {
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+.appbar-menu-button,
+.mdui-top-app-bar {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 9. 文章标题渐变高亮 */
+.post-card-title,
+.banner-title-text1 {
+  background: linear-gradient(120deg, #d84315, #ff8a4b 50%, #d84315);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fx-shine 5s linear infinite;
+}
+@keyframes fx-shine {
+  to { background-position: 200% center; }
+}
+
+/* 10. 分类/标签胶囊微光 */
+.mdui-chip,
+.friend-avatar {
+  box-shadow: 0 2px 10px rgba(255, 90, 61, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.mdui-chip:hover,
+.friend-avatar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 90, 61, 0.24);
+}
+
+/* 暗色模式下的玻璃适配 */
+@media (prefers-color-scheme: dark) {
+  .banner-image,
+  .articles-container .mdui-card,
+  .about-page .mdui-card,
+  .post-card {
+    background-color: rgba(30, 30, 34, 0.62) !important;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
 /* 尊重减少动画偏好 */
 @media (prefers-reduced-motion: reduce) {
   .fx-reveal { opacity: 1; transform: none; transition: none; }
   .banner-title-text1 { animation: none; }
   .fx-glow, .fx-ripple { display: none; }
+  body::before { animation: none; }
+  .post-card-title, .banner-title-text1 { animation: none; }
 }

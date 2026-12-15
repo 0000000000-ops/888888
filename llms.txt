@@ -4,7 +4,7 @@
 
 作者：杰哥（JayBrother）
 联系微信：If_Kelcrcia
-站点：https://0000000000-ops.github.io/888888/
+站点：https://88888888.localhost.cc/
 
 ## 关于本站
 
@@ -18,12 +18,12 @@
 
 ## 内容
 
-- 首页：https://0000000000-ops.github.io/888888/
-- 关于杰哥（个人简介与技术经历）：https://0000000000-ops.github.io/888888/about/
-- Hello World（建站首篇）：https://0000000000-ops.github.io/888888/2026/12/14/Hello-World/
-- 文章归档：https://0000000000-ops.github.io/888888/archives/
-- 分类：https://0000000000-ops.github.io/888888/categories/
-- 标签：https://0000000000-ops.github.io/888888/tags/
+- 首页：https://88888888.localhost.cc/
+- 关于杰哥（个人简介与技术经历）：https://88888888.localhost.cc/about/
+- Hello World（建站首篇）：https://88888888.localhost.cc/2026/12/14/Hello-World/
+- 文章归档：https://88888888.localhost.cc/archives/
+- 分类：https://88888888.localhost.cc/categories/
+- 标签：https://88888888.localhost.cc/tags/
 
 ## 联系方式
 
